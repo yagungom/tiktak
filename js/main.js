@@ -10,6 +10,7 @@ import { GameSound } from './sound.js';
 import { CameraVision } from './vision.js';
 import { MODES, QUALITY, SCREEN } from './config.js';
 import { SCENES } from './clock.js';
+import { friendUrl } from './art.js';
 
 const params = new URLSearchParams(location.search);
 const canvas = $('#game');
@@ -249,7 +250,7 @@ engine.on('over', (r) => {
   const added = addBook(r.friends);
   $('#res-title').textContent = '🌙 하루를 다 채웠어요!';
   $('#res-stats').textContent = `문제 ${r.questions}개 · 걸린 시간 ${fmt(r.total)}${added ? ` · 도감에 새 친구 ${added}마리!` : ''}`;
-  $('#res-friends').textContent = r.friends.map((id) => SCENES.find((s) => s.id === id)?.friend || '').join(' ');
+  $('#res-friends').replaceChildren(...r.friends.map((id) => SCENES.find((s) => s.id === id)).filter(Boolean).map((s) => friendPic(s, true, 'res-pic')));
   setTimeout(() => { if (engine.state === 'over') show('result'); }, 400);
 });
 engine.on('balloon', (action) => { if (action === 'retry') engine.start(); });
@@ -266,13 +267,20 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ── 친구 도감 ──
+// 친구 그림: Codex 그림이 있으면 그림(data: 주소), 없으면 이모지
+function friendPic(s, got, cls) {
+  const url = got ? friendUrl(s.id) : null;
+  if (url) return el('img', { class: `${cls} pic`, src: url, alt: s.fname, draggable: 'false' });
+  return el('span', { class: cls, text: got ? s.friend : '❔' });
+}
+
 let bookFrom = 'title';
 function openBook(from) {
   bookFrom = from;
   const b = book();
   $('#book-count').textContent = `${b.size} / ${SCENES.length}`;
   $('#book-grid').replaceChildren(...SCENES.map((s) => el('div', { class: b.has(s.id) ? 'book-item got' : 'book-item' },
-    el('div', { class: 'book-emoji', text: b.has(s.id) ? s.friend : '❔' }),
+    friendPic(s, b.has(s.id), 'book-emoji'),
     el('div', { class: 'book-name', text: b.has(s.id) ? s.fname : '아직 몰라요' }),
     el('div', { class: 'book-time', text: `${s.hour}시 · ${s.text}` }))));
   show('book');

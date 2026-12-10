@@ -7,6 +7,7 @@
 import { SCREEN, RULES, MODES, HAND_COLORS, PERSON_VIEW, MAX_PLAYERS } from './config.js';
 import { SCENES, makeDay, hourAngle, minuteAngle, angDiff, angLerp, norm, nearestNumber, sayTime, shortTime, digital } from './clock.js';
 import { Tracker, ArmHand } from './players.js';
+import { ART, loadArt, drawFrame } from './art.js';
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -46,6 +47,7 @@ export class Engine {
     this.sky = 'day'; this.debug = false; this.t = 0; this.shake = 0; this.flash = 0;
     this.bird = 0; this.bubble = null; this.yawnT = -99;
     this.bgCache = null;
+    loadArt(() => { this.bgCache = null; });
     this._bindTouch();
     this._last = performance.now();
     this._tick = this._tick.bind(this);
@@ -427,7 +429,7 @@ export class Engine {
 
   _drawBg() {
     const W = this.W, H = this.H, C = this.clock;
-    const key = `${W}x${H}:${this.sky}:${Math.round(C.x)},${Math.round(C.y)},${Math.round(C.r)}`;
+    const key = `${W}x${H}:${this.sky}:${Math.round(C.x)},${Math.round(C.y)},${Math.round(C.r)}:${ART.version}`;
     if (!this.bgCache || this.bgCache.key !== key) {
       const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
       this._paintVillage(cv.getContext('2d'), W, H, SKY[this.sky], C);
@@ -438,6 +440,7 @@ export class Engine {
 
   // 동물 마을 광장: 하늘 · 해/달 · 집들 · 시계탑 몸통 · 광장 바닥
   _paintVillage(c, W, H, S, C) {
+    if (ART.bg) { this._paintArtBg(c, W, H, S); this._paintTower(c, H * 0.72, S, C); return; }
     const g = c.createLinearGradient(0, 0, 0, H * 0.75);
     g.addColorStop(0, S.top); g.addColorStop(1, S.bottom);
     c.fillStyle = g; c.fillRect(0, 0, W, H);
@@ -474,7 +477,31 @@ export class Engine {
       c.fillStyle = '#8a5a3c'; c.fillRect(tx - 7 * u, gy - 70 * u, 14 * u, 70 * u);
       c.fillStyle = S.star ? '#2e5a46' : '#4fae5a'; c.beginPath(); c.arc(tx, gy - 92 * u, 40 * u, 0, 7); c.arc(tx - 26 * u, gy - 70 * u, 28 * u, 0, 7); c.arc(tx + 26 * u, gy - 70 * u, 28 * u, 0, 7); c.fill();
     }
-    // 시계탑 몸통 (시계 뒤에서 바닥까지)
+    this._paintTower(c, gy, S, C);
+    // 광장 바닥
+    const pg = c.createLinearGradient(0, gy, 0, H);
+    pg.addColorStop(0, S.ground); pg.addColorStop(1, S.ground2);
+    c.fillStyle = pg; c.fillRect(0, gy, W, H - gy);
+    c.fillStyle = 'rgba(255,255,255,0.18)';
+    for (let i = 0; i < 26; i++) { const x = (i * 131) % W, y = gy + 14 + ((i * 53) % (H - gy - 20)); c.beginPath(); c.ellipse(x, y, 26, 9, 0, 0, 7); c.fill(); }
+  }
+
+  // Codex 배경 그림(낮 마을)을 화면에 꽉 채우고, 새벽·저녁·밤은 색을 입힘
+  _paintArtBg(c, W, H, S) {
+    const img = ART.bg, s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+    const w = img.naturalWidth * s, h = img.naturalHeight * s;
+    c.drawImage(img, (W - w) / 2, H - h, w, h);
+    const tint = { dawn: 'rgba(255,150,90,0.22)', eve: 'rgba(255,100,60,0.3)', night: 'rgba(18,22,70,0.6)' }[this.sky];
+    if (tint) { c.fillStyle = tint; c.fillRect(0, 0, W, H); }
+    if (S.star) {
+      c.fillStyle = 'rgba(255,255,255,0.85)';
+      for (let i = 0; i < 50; i++) { const x = (i * 197) % W, y = (i * 89) % (H * 0.4); c.beginPath(); c.arc(x, y, (i % 3) * 0.7 + 0.8, 0, 7); c.fill(); }
+      c.fillStyle = '#fff6c8'; c.beginPath(); c.arc(W * 0.14, H * 0.14, 34, 0, 7); c.fill();
+    }
+  }
+
+  // 시계탑 몸통·지붕·종 (시계판은 _drawClock 이 위에 그림)
+  _paintTower(c, gy, S, C) {
     const tw = C.r * 1.55, top = C.y - C.r * 1.25;
     c.fillStyle = S.star ? '#8b7bb0' : '#e9c99a'; c.strokeStyle = 'rgba(43,33,64,0.7)'; c.lineWidth = 4;
     c.beginPath(); c.rect(C.x - tw / 2, top, tw, gy - top); c.fill(); c.stroke();
@@ -486,12 +513,6 @@ export class Engine {
     c.fillStyle = '#ffd24a'; c.beginPath(); c.arc(C.x, top - C.r * 0.95 - 8, 9, 0, 7); c.fill(); c.stroke();
     // 탑 문
     c.fillStyle = 'rgba(43,33,64,0.6)'; c.beginPath(); c.roundRect(C.x - tw * 0.16, gy - tw * 0.45, tw * 0.32, tw * 0.45, [tw * 0.16, tw * 0.16, 0, 0]); c.fill();
-    // 광장 바닥
-    const pg = c.createLinearGradient(0, gy, 0, H);
-    pg.addColorStop(0, S.ground); pg.addColorStop(1, S.ground2);
-    c.fillStyle = pg; c.fillRect(0, gy, W, H - gy);
-    c.fillStyle = 'rgba(255,255,255,0.18)';
-    for (let i = 0; i < 26; i++) { const x = (i * 131) % W, y = gy + 14 + ((i * 53) % (H - gy - 20)); c.beginPath(); c.ellipse(x, y, 26, 9, 0, 0, 7); c.fill(); }
   }
 
   // ── 시계탑 시계 ──
@@ -505,8 +526,10 @@ export class Engine {
     if (this.bird) {
       const k = this.bird < 0.3 ? this.bird / 0.3 : this.bird > 2 ? (2.4 - this.bird) / 0.4 : 1;
       const bs = Math.round(clamp(R * 0.42, 40, 90));
-      c.font = efont(bs); c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText('🐦', bx + (this.camera || !this.touchPlay ? -1 : 1) * R * 0.75 * k + Math.sin(this.t * 20) * 3, Math.max(bs * 0.6, by - k * R * 0.2));
+      const birdX = bx + (this.camera || !this.touchPlay ? -1 : 1) * R * 0.75 * k + Math.sin(this.t * 20) * 3, birdY = Math.max(bs * 0.6, by - k * R * 0.2);
+      const bf = ART.bird[Math.floor(this.t * 8) % 2] || ART.bird[0];
+      if (bf) drawFrame(c, bf, birdX, birdY + bs * 0.5, bs * 1.1);
+      else { c.font = efont(bs); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🐦', birdX, birdY); }
     }
     // 시계판
     c.shadowColor = 'rgba(0,0,0,0.25)'; c.shadowBlur = 12; c.shadowOffsetY = 5;
@@ -662,7 +685,7 @@ export class Engine {
       const tx = W / 2 + (i - (n - 1) / 2) * size * 1.25;
       if (f.x > tx) f.x = tx;
       const hop = f.x < tx ? Math.abs(Math.sin(this.t * 12)) * 12 : Math.abs(Math.sin(this.t * 2 + i)) * 3;
-      c.font = efont(Math.round(size)); c.fillText(f.scene.friend, f.x, y - hop);
+      this._friend(f.scene, f.x, y + size * 0.5 - hop, size * 1.15);
     });
     c.restore();
   }
@@ -680,20 +703,28 @@ export class Engine {
       const bx = narrow ? x - w / 2 : Math.min(x, this.W - w - 16);
       this._card(bx, y - h / 2, w, h);
       c.textAlign = 'left'; c.textBaseline = 'middle';
-      c.font = efont(40); c.fillText(s.friend, bx + 18, y - 18);
+      this._friend(s, bx + 40, y + 4, 46);
       c.font = font(22, 900); c.fillStyle = '#e8505a'; c.fillText(s.fname, bx + 70, y - 18);
       c.font = font(26, 800); c.fillStyle = INK; c.fillText(text, bx + 22, y + 26);
       c.restore();
     }
     if (this.yawnBubble && this.t - this.yawnBubble.born < 1.8 && this.state === 'play' && this.q) {
-      const f = this.q.scene.friend, age = this.t - this.yawnBubble.born;
+      const age = this.t - this.yawnBubble.born;
       const x = this.W < this.H ? this.W / 2 : C.x - C.r * 1.6 - 60, y = this.W < this.H ? C.y + C.r + 80 : C.y + (this.camera ? 60 : 10);
       c.save(); c.globalAlpha = clamp(Math.min(age / 0.2, (1.8 - age) / 0.3), 0, 1);
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.font = efont(64); c.fillText(f, x, y);
+      this._friend(this.q.scene, x, y + 36, 76);
       c.font = efont(30); c.fillText('💤', x + 40, y - 36 - Math.sin(this.t * 4) * 6);
       c.restore();
     }
+  }
+
+  // 동물 친구 하나: Codex 그림이 있으면 그림, 없으면 이모지. x = 가운데, y = 발끝, h = 키
+  _friend(scene, x, y, h) {
+    const c = this.c, f = ART.friends[scene.id];
+    if (f) { drawFrame(c, f, x, y, h); return; }
+    c.save(); c.font = efont(Math.round(h * 0.86)); c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(scene.friend, x, y - h * 0.5); c.restore();
   }
 
   _pill(x, y, text, bg, fg, size = 24) {
