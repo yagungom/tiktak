@@ -16,6 +16,19 @@ export const nearestNumber = (a) => { const n = Math.round(norm(a) / 30) % 12; r
 const HOURS = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'];
 const MINS = { 0: '', 15: '십오 분', 30: '삼십 분', 45: '사십오 분' };
 export function sayTime(h, m) { return `${HOURS[h]} 시${m ? ` ${MINS[m]}` : ''}`; }
+// 다시 읽어 줄 때 붙이는 도움말: "짧은바늘은 숫자 팔을, 긴바늘은 숫자 십이를 가리켜요"
+//  시계 숫자는 '일, 이, 삼…'으로 읽음 + 뒤에 붙는 '과/와', '을/를'
+const SINO = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구', '십', '십일', '십이'];
+const HAS_END = [1, 3, 6, 7, 8, 10, 11]; // 받침 있는 숫자 (일·삼·육·칠·팔·십·십일)
+const WA = (n) => (HAS_END.includes(n) ? '과' : '와');
+const EUL = (n) => (HAS_END.includes(n) ? '을' : '를');
+export function hintSpeech(h, m, useMinute) {
+  const n2 = h % 12 + 1;
+  const hs = m >= 30 ? `짧은바늘은 ${SINO[h]}${WA(h)} ${SINO[n2]} 사이를` : `짧은바늘은 숫자 ${SINO[h]}${EUL(h)}`;
+  if (!useMinute) return `${hs} 가리켜요`;
+  const mn = m ? m / 5 : 12;
+  return `${hs}, 긴바늘은 숫자 ${SINO[mn]}${EUL(mn)} 가리켜요`;
+}
 export function shortTime(h, m) { return m ? `${h}시 ${m}분` : `${h}시`; }
 export function digital(h, m) { return `${h}:${String(m).padStart(2, '0')}`; }
 

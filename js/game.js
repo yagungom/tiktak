@@ -5,7 +5,7 @@
 //  📱 폰: 시계 바늘을 손가락으로 돌리고, 손가락을 떼면 확인
 //  틀려도 감점 없이 친구가 하품하며 "아직 졸려요~" 하고 다시 기회
 import { SCREEN, RULES, MODES, HAND_COLORS, PERSON_VIEW, MAX_PLAYERS } from './config.js';
-import { SCENES, makeDay, hourAngle, minuteAngle, angDiff, angLerp, norm, nearestNumber, sayTime, shortTime, digital } from './clock.js';
+import { SCENES, makeDay, hourAngle, minuteAngle, angDiff, angLerp, norm, nearestNumber, sayTime, hintSpeech, shortTime, digital } from './clock.js';
 import { Tracker, ArmHand } from './players.js';
 import { ART, loadArt, drawFrame } from './art.js';
 
@@ -17,11 +17,6 @@ const EMOJI = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-s
 const font = (px, w = 900) => `${w} ${px}px ${FONT}`;
 const efont = (px) => `${px}px ${EMOJI}`;
 const RAD = Math.PI / 180;
-// 숫자를 소리로 읽을 때 (시계 숫자는 '일, 이, 삼…'으로 읽음) + 뒤에 붙는 '과/와'
-const SINO = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구', '십', '십일', '십이'];
-const HAS_END = [1, 3, 6, 7, 8, 10, 11]; // 받침 있는 숫자 (일·삼·육·칠·팔·십·십일)
-const WA = (n) => (HAS_END.includes(n) ? '과' : '와');
-const EUL = (n) => (HAS_END.includes(n) ? '을' : '를');
 const SKY = {
   dawn: { top: '#ffb38a', bottom: '#ffe3b8', ground: '#8fcf7a', ground2: '#76b866', house: '#f6d7c3', roof: '#d96c5f', star: false },
   day: { top: '#6cc4ff', bottom: '#d6f1ff', ground: '#8fdc7a', ground2: '#74c463', house: '#fff2dc', roof: '#ef7d63', star: false },
@@ -139,17 +134,11 @@ export class Engine {
     }
     const t = sayTime(q.h, q.m);
     if (!repeat) this.sound.say(`${t}!`);
-    else this.sound.say(`${t}! ${this._hintSpeech()}`);
+    else this.sound.say([`${t}!`, this._hintSpeech()]);
   }
 
   // 다시 읽어 줄 때 붙이는 도움말: "짧은바늘은 숫자 팔을, 긴바늘은 숫자 십이를 가리켜요"
-  _hintSpeech() {
-    const q = this.q, h = q.h, n2 = h % 12 + 1;
-    const hs = q.m >= 30 ? `짧은바늘은 ${SINO[h]}${WA(h)} ${SINO[n2]} 사이를` : `짧은바늘은 숫자 ${SINO[h]}${EUL(h)}`;
-    if (!q.useMinute) return `${hs} 가리켜요`;
-    const mn = q.m ? q.m / 5 : 12;
-    return `${hs}, 긴바늘은 숫자 ${SINO[mn]}${EUL(mn)} 가리켜요`;
-  }
+  _hintSpeech() { return hintSpeech(this.q.h, this.q.m, this.q.useMinute); }
 
   _correct() {
     const q = this.q;
@@ -171,6 +160,7 @@ export class Engine {
     if (this.t - this.yawnT < RULES.YAWN_GAP) return;
     this.yawnT = this.t;
     this.sound.yawn();
+    setTimeout(() => this.sound.sayRecorded(text || '하아~암, 아직 졸려요~'), 450);
     const C = this.clock;
     this._text(C.x, C.y + C.r + 40, text || '하아~암, 아직 졸려요~', '#7a6b8f', 30);
     this.yawnBubble = { born: this.t, text: text || '아직 졸려요~' };
