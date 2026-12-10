@@ -16,7 +16,9 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/fx.css">
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/fx.js"></script>
   <!-- 방문 통계 (Vercel Web Analytics: 쿠키 없음, 같은 도메인에서만 불러옴) -->
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -29,6 +31,7 @@
       <section id="scr-title" class="screen">
         <button type="button" class="btn btn-sm fs-btn fs-title" data-fs aria-label="전체화면"></button>
         <div class="title-corner">
+          <button type="button" class="btn btn-sm" data-portal aria-label="게임 목록" title="게임 목록">🏠</button>
           <button type="button" class="btn btn-sm" id="btn-book" aria-label="친구 도감">📖<span class="t"> 도감</span></button>
           <button type="button" class="btn btn-sm" id="btn-rank" aria-label="랭킹">🏆<span class="t"> 랭킹</span></button>
           <button type="button" class="btn btn-sm" id="btn-help" aria-label="하는 법">❓<span class="t"> 하는 법</span></button>
@@ -37,7 +40,7 @@
         <div class="tn-setup">
           <div class="logo tn-logo">
             <h1><span class="l1">틱탁!</span><span class="l2">시계탑</span></h1>
-            <p class="tagline">멈춘 시계탑, <b>내 팔이 시곗바늘</b>! 시간을 맞추면 친구가 깨어나요</p>
+            <p class="tagline" data-rotate="시간을 맞추면 종이 *댕!*|아침부터 밤까지 *하루 16장면*|둘이 하면 *긴바늘·짧은바늘*">멈춘 시계탑, <b>내 팔이 시곗바늘</b>! 시간을 맞추면 친구가 깨어나요</p>
           </div>
           <div class="km-cards">
             <div class="card km-card">
@@ -127,7 +130,7 @@
       <section id="scr-result" class="screen passthrough">
         <div class="card tn-result">
           <div class="tn-res-title" id="res-title"></div>
-          <div class="tn-res-stats" id="res-stats"></div>
+          <div class="tn-res-stats" id="res-stats" data-countup></div>
           <div class="res-friends" id="res-friends" aria-label="오늘 깨운 친구"></div>
           <div class="res-online" id="res-online" aria-live="polite"></div>
           <div class="row">
@@ -135,6 +138,7 @@
             <button type="button" class="btn" id="btn-res-book">📖 도감</button>
             <button type="button" class="btn" id="btn-res-rank">🏆 랭킹</button>
             <button type="button" class="btn" id="btn-home">처음으로</button>
+            <button type="button" class="btn" data-portal>🏠 게임 목록</button>
           </div>
         </div>
       </section>
