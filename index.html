@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://*.supabase.co; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#3a8fd6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="틱탁! 시계탑">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="시계탑이 멈췄어요! 들려주는 시간에 팔을 시곗바늘처럼 뻗어 맞추면 동물 친구가 깨어나요. 가족이 함께 하는 시계 보기 게임">
+  <title>틱탁! 시계탑</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+  <!-- 방문 통계 (Vercel Web Analytics: 쿠키 없음, 같은 도메인에서만 불러옴) -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="1280" height="720" aria-label="게임 화면"></canvas>
+
+    <div id="ui">
+      <!-- 시작 화면 -->
+      <section id="scr-title" class="screen">
+        <button type="button" class="btn btn-sm fs-btn fs-title" data-fs aria-label="전체화면"></button>
+        <div class="title-corner">
+          <button type="button" class="btn btn-sm" id="btn-book" aria-label="친구 도감">📖<span class="t"> 도감</span></button>
+          <button type="button" class="btn btn-sm" id="btn-rank" aria-label="랭킹">🏆<span class="t"> 랭킹</span></button>
+          <button type="button" class="btn btn-sm" id="btn-help" aria-label="하는 법">❓<span class="t"> 하는 법</span></button>
+          <button type="button" class="btn btn-sm" id="btn-settings" aria-label="설정">⚙️<span class="t"> 설정</span></button>
+        </div>
+        <div class="tn-setup">
+          <div class="logo tn-logo">
+            <h1><span class="l1">틱탁!</span><span class="l2">시계탑</span></h1>
+            <p class="tagline">멈춘 시계탑, <b>내 팔이 시곗바늘</b>! 시간을 맞추면 친구가 깨어나요</p>
+          </div>
+          <div class="km-cards">
+            <div class="card km-card">
+              <div class="lbl">어떻게 놀까요?</div>
+              <div class="seg" id="play-row" role="radiogroup" aria-label="플레이 방식">
+                <button type="button" class="seg-btn" data-play="camera" role="radio">📺 카메라<small>팔을 쭉 뻗어 바늘로 · 1~2명</small></button>
+                <button type="button" class="seg-btn" data-play="touch" role="radio">📱 폰<small>손가락으로 바늘 돌리기</small></button>
+              </div>
+              <div class="lbl">난이도</div>
+              <div class="seg seg-sm" id="mode-row" role="radiogroup" aria-label="난이도">
+                <button type="button" class="seg-btn" data-mode="normal" role="radio">🧑 일반 <small>반·15분도</small></button>
+                <button type="button" class="seg-btn" data-mode="kid" role="radio">🍼 아기 <small>정각만, 관대하게</small></button>
+              </div>
+              <p class="mode-note" id="mode-note"></p>
+            </div>
+            <div class="card km-card">
+              <label for="team" class="lbl">🏆 팀 이름 <small>(랭킹용 · 실명 대신 별명)</small></label>
+              <input id="team" class="tn-name tn-team" maxlength="12" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="예: 튼튼이네 가족" aria-describedby="team-err" enterkeyhint="done">
+              <div id="team-err" class="err" aria-live="polite"></div>
+              <div class="facing-wrap" id="facing-wrap">
+                <div class="lbl">카메라</div>
+                <div class="seg seg-sm" id="facing-row" role="radiogroup" aria-label="카메라">
+                  <button type="button" class="seg-btn" data-facing="environment" role="radio">📷 후면</button>
+                  <button type="button" class="seg-btn" data-facing="user" role="radio">🤳 전면</button>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-big" id="btn-start">하루 시작!</button>
+            </div>
+          </div>
+          <p class="privacy tn-privacy">🔒 카메라 영상은 이 기기 안에서만 처리돼요 (저장·전송 없음) · 랭킹에는 팀 이름·걸린 시간만 올라가요</p>
+        </div>
+      </section>
+
+      <!-- 불러오는 중 -->
+      <section id="scr-loading" class="screen dim">
+        <div class="card center-card">
+          <div class="spinner" aria-hidden="true"></div>
+          <div id="loading-text" class="loading-text">준비 중…</div>
+          <button type="button" class="btn btn-sm" id="btn-cancel-load">취소</button>
+        </div>
+      </section>
+
+      <!-- 카메라 오류 -->
+      <section id="scr-camerr" class="screen dim">
+        <div class="card center-card">
+          <div class="big-emoji">📷</div>
+          <h2 id="camerr-title">카메라를 켤 수 없어요</h2>
+          <p id="camerr-text" class="muted"></p>
+          <div class="row">
+            <button type="button" class="btn btn-primary" id="btn-cam-retry">다시 시도</button>
+            <button type="button" class="btn" id="btn-cam-home">처음으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 대기실 (카메라): 서서 풍선을 손으로 톡 -->
+      <section id="scr-lobby" class="screen passthrough">
+        <div class="tn-toast" id="cam-toast" hidden></div>
+        <div class="corner-controls left">
+          <button type="button" class="btn btn-round fs-btn" data-fs aria-label="전체화면"></button>
+          <button type="button" class="btn btn-pill btn-sm" id="btn-cam-switch">📷 카메라 바꾸기</button>
+          <button type="button" class="btn btn-round" id="btn-lobby-home" title="처음으로" aria-label="처음으로">✕</button>
+        </div>
+        <div class="corner-controls right">
+          <button type="button" class="btn btn-primary btn-pill" id="btn-go">▶ 바로 시작</button>
+        </div>
+      </section>
+
+      <section id="scr-play" class="screen passthrough">
+        <div class="corner-controls right">
+          <button type="button" class="btn btn-round fs-btn" data-fs aria-label="전체화면"></button>
+          <button type="button" class="btn btn-round" id="btn-pause" title="일시정지" aria-label="일시정지">⏸</button>
+        </div>
+      </section>
+
+      <section id="scr-pause" class="screen dim">
+        <div class="card center-card">
+          <h2>잠깐 쉬어요 ☕</h2>
+          <div class="row">
+            <button type="button" class="btn btn-primary btn-big" id="btn-resume">계속하기</button>
+            <button type="button" class="btn" id="btn-quit">그만하기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결과: 화면 아래 작은 카드 (카메라 모드는 풍선을 톡 쳐도 다시 시작) -->
+      <section id="scr-result" class="screen passthrough">
+        <div class="card tn-result">
+          <div class="tn-res-title" id="res-title"></div>
+          <div class="tn-res-stats" id="res-stats"></div>
+          <div class="res-friends" id="res-friends" aria-label="오늘 깨운 친구"></div>
+          <div class="res-online" id="res-online" aria-live="polite"></div>
+          <div class="row">
+            <button type="button" class="btn btn-primary" id="btn-retry">하루 다시</button>
+            <button type="button" class="btn" id="btn-res-book">📖 도감</button>
+            <button type="button" class="btn" id="btn-res-rank">🏆 랭킹</button>
+            <button type="button" class="btn" id="btn-home">처음으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 랭킹 -->
+      <section id="scr-ranking" class="screen dim">
+        <div class="card rank-card">
+          <div class="rank-top">
+            <button type="button" class="btn btn-sm" id="rank-back">← 뒤로</button>
+            <h2>🏆 랭킹</h2>
+            <div class="tabs small" id="rank-scope"></div>
+          </div>
+          <div class="board-tabs">
+            <div class="tabs" id="rank-mode"></div>
+            <div class="tabs" id="rank-input"></div>
+            <div class="tabs" id="rank-period"></div>
+          </div>
+          <div id="rank-board" class="board"></div>
+        </div>
+      </section>
+
+      <!-- 하는 법 -->
+      <section id="scr-help" class="screen dim">
+        <div class="card help-card">
+          <h2>이렇게 놀아요 🕰️</h2>
+          <ol class="help-list">
+            <li><b>🕰️ 이야기</b> 동물 마을 시계탑이 멈췄어요. "여덟 시!" 소리를 듣고 바늘을 맞추면 종이 <b>댕!</b> 울리고, 그 시간의 동물 친구가 깨어나 광장으로 와요. 아침부터 밤까지 하루를 다 채우면 불꽃놀이!</li>
+            <li><b>📺 카메라 모드</b> 폰을 <b>가로</b>로 세워 TV에 미러링하고 2~3걸음 뒤에 서요. <b>팔을 쭉 뻗으면 그 팔이 시곗바늘</b>이에요. 화면에 보이는 대로 위 = 12시, 오른쪽 = 3시, 아래 = 6시, 왼쪽 = 9시. 맞는 곳을 잠깐 가리키고 있으면 정답!</li>
+            <li><b>👨‍👧 둘이 하면</b> 몸이 큰 사람(아빠·엄마)이 <b>긴바늘</b>, 작은 사람(아이)이 <b>짧은바늘</b>. 둘이 같이 맞춰야 종이 울려요. 혼자면 짧은바늘만 써서 '몇 시' 정각 문제가 나와요.</li>
+            <li><b>📱 폰 모드</b> 시계 바늘을 손가락으로 잡고 돌려요. 손가락을 떼면 확인해요.</li>
+            <li><b>💤 틀려도 괜찮아요</b> 친구가 하품하며 "아직 졸려요~" 하고 다시 기회를 줘요. 오래 걸리면 소리로 다시 알려 주고, 정답 숫자가 반짝여요.</li>
+            <li><b>🍼 아기</b> 정각(몇 시)만, 조금 비뚤어도 봐주고, 정답 바늘을 흐리게 미리 보여 줘요. <b>🧑 일반</b>은 '몇 시 반'·'15분'도 나와요 (둘이 하거나 폰 모드일 때).</li>
+            <li><b>🏆 랭킹 · 📖 도감</b> 하루를 다 채운 시간이 짧을수록 위! 깨운 친구는 도감에 스티커로 모여요 (16마리).</li>
+          </ol>
+          <button type="button" class="btn btn-primary" id="help-back">알았어요!</button>
+        </div>
+      </section>
+
+      <!-- 친구 도감 -->
+      <section id="scr-book" class="screen dim">
+        <div class="card help-card book-card">
+          <h2>📖 마을 친구 도감 <small id="book-count"></small></h2>
+          <div class="book-grid" id="book-grid"></div>
+          <button type="button" class="btn btn-primary" id="book-back">닫기</button>
+        </div>
+      </section>
+
+      <!-- 설정 -->
+      <section id="scr-settings" class="screen dim">
+        <div class="card settings-card">
+          <h2>⚙️ 설정</h2>
+          <div class="set-row"><label for="set-mirror">거울처럼 좌우 반전</label><input type="checkbox" id="set-mirror" class="toggle"></div>
+          <div class="set-row"><label for="set-sfx">소리 (종소리·효과음)</label><input type="checkbox" id="set-sfx" class="toggle"></div>
+          <div class="set-row"><label for="set-voice">문제를 소리로 읽어 주기 <small id="voice-note"></small></label><input type="checkbox" id="set-voice" class="toggle"></div>
+          <div class="set-row"><label for="set-quality">인식 화질</label><select id="set-quality"></select></div>
+          <div class="set-row"><label for="set-debug">성능 정보 표시</label><input type="checkbox" id="set-debug" class="toggle"></div>
+          <div class="row"><button type="button" class="btn btn-primary" id="settings-back">닫기</button></div>
+          <p class="privacy small">🔒 카메라 영상: 이 기기에서만 처리, 저장·전송 없음 · 문제 읽어 주기는 기기에 들어 있는 음성 기능을 씀 · 온라인 랭킹에 올라가는 것: 팀 이름, 난이도(일반/아기), 방식(카메라/폰), 함께 한 사람 수, 문제마다 걸린 시간 · 도배 방지용 접속 IP는 알아볼 수 없게 바꿔 2일만 보관 · 방문 수는 쿠키 없는 익명 통계로만 집계(Vercel) · 로그인·이메일·연락처 수집 안 함 · 설정·기록·친구 도감은 이 기기에도 저장</p>
+          <div class="set-row"><span>온라인 랭킹</span><b id="set-online"></b></div>
+          <div class="set-row"><span>이 기기 기록·도감 지우기</span><button type="button" class="btn btn-sm" id="btn-clear-local">지우기</button></div>
+        </div>
+      </section>
+
+      <!-- 전체화면 안내 (아이폰 등 버튼이 안 되는 환경) -->
+      <section id="scr-fsguide" class="screen dim">
+        <div class="card help-card">
+          <h2 id="fsguide-title">전체화면</h2>
+          <p id="fsguide-note" class="muted fs-note"></p>
+          <ol id="fsguide-steps" class="help-list"></ol>
+          <button type="button" class="btn btn-primary" id="fsguide-close">알았어요!</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="rotate-hint" hidden>
+    <div class="rotate-card">
+      <div class="big-emoji">📱↻</div>
+      <p>팔을 쭉 뻗어야 해서<br>폰을 <b>가로</b>로 돌려 주세요</p>
+      <div class="rotate-btns">
+        <button type="button" class="btn btn-sm" id="rotate-dismiss">그냥 할게요</button>
+      </div>
+    </div>
+  </div>
+  <noscript>이 게임은 자바스크립트가 필요해요.</noscript>
+</body>
+</html>

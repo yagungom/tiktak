@@ -1,0 +1,9 @@
+selfie_segmentation.tflite
+출처: MediaPipe Selfie Segmentation (@mediapipe/selfie_segmentation) — Apache License 2.0
+변경 사항: MediaPipe Tasks API 에서 쓸 수 있도록 TFLite 메타데이터(입력 정규화 0~255→0~1, 라벨 'person')만 추가.
+모델 가중치는 변경하지 않았습니다. (와르르 캐치 저장소의 파일과 같음)
+
+pose_landmarker_lite.task / pose_landmarker_full.task
+출처: MediaPipe Pose Landmarker — Apache License 2.0 (Google). 변경 없이 사용.
+
+라이선스 전문: 같은 폴더의 LICENSE.txt (Apache License 2.0)
