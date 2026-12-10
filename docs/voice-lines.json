@@ -1,0 +1,1032 @@
+{
+ "repo": "tiktak",
+ "title": "틱탁! 시계탑",
+ "count": 128,
+ "chars": 2260,
+ "lines": [
+  {
+   "id": "ko-780f4966",
+   "file": "assets/voice/ko-780f4966.mp3",
+   "lang": "ko",
+   "text": "한 시!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-3df8c08f",
+   "file": "assets/voice/ko-3df8c08f.mp3",
+   "lang": "ko",
+   "text": "한 시 십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-39027b49",
+   "file": "assets/voice/ko-39027b49.mp3",
+   "lang": "ko",
+   "text": "한 시 삼십 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-eafac179",
+   "file": "assets/voice/ko-eafac179.mp3",
+   "lang": "ko",
+   "text": "한 시 사십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-484eaea2",
+   "file": "assets/voice/ko-484eaea2.mp3",
+   "lang": "ko",
+   "text": "두 시!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-3815db5b",
+   "file": "assets/voice/ko-3815db5b.mp3",
+   "lang": "ko",
+   "text": "두 시 십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-3b8edc15",
+   "file": "assets/voice/ko-3b8edc15.mp3",
+   "lang": "ko",
+   "text": "두 시 삼십 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-5b29c8f5",
+   "file": "assets/voice/ko-5b29c8f5.mp3",
+   "lang": "ko",
+   "text": "두 시 사십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-41ff448a",
+   "file": "assets/voice/ko-41ff448a.mp3",
+   "lang": "ko",
+   "text": "세 시!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-81a7ba63",
+   "file": "assets/voice/ko-81a7ba63.mp3",
+   "lang": "ko",
+   "text": "세 시 십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-7689d9ed",
+   "file": "assets/voice/ko-7689d9ed.mp3",
+   "lang": "ko",
+   "text": "세 시 삼십 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-334a783d",
+   "file": "assets/voice/ko-334a783d.mp3",
+   "lang": "ko",
+   "text": "세 시 사십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-d0f6abee",
+   "file": "assets/voice/ko-d0f6abee.mp3",
+   "lang": "ko",
+   "text": "네 시!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-55f985d7",
+   "file": "assets/voice/ko-55f985d7.mp3",
+   "lang": "ko",
+   "text": "네 시 십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-240f1441",
+   "file": "assets/voice/ko-240f1441.mp3",
+   "lang": "ko",
+   "text": "네 시 삼십 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-046853c1",
+   "file": "assets/voice/ko-046853c1.mp3",
+   "lang": "ko",
+   "text": "네 시 사십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-eaf288e7",
+   "file": "assets/voice/ko-eaf288e7.mp3",
+   "lang": "ko",
+   "text": "다섯 시!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-8eb54a58",
+   "file": "assets/voice/ko-8eb54a58.mp3",
+   "lang": "ko",
+   "text": "다섯 시 십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-9c33436e",
+   "file": "assets/voice/ko-9c33436e.mp3",
+   "lang": "ko",
+   "text": "다섯 시 삼십 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-8507dcfc",
+   "file": "assets/voice/ko-8507dcfc.mp3",
+   "lang": "ko",
+   "text": "다섯 시 사십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-6bfb6ecf",
+   "file": "assets/voice/ko-6bfb6ecf.mp3",
+   "lang": "ko",
+   "text": "여섯 시!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-baa897e0",
+   "file": "assets/voice/ko-baa897e0.mp3",
+   "lang": "ko",
+   "text": "여섯 시 십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-424a7446",
+   "file": "assets/voice/ko-424a7446.mp3",
+   "lang": "ko",
+   "text": "여섯 시 삼십 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-f4ff4904",
+   "file": "assets/voice/ko-f4ff4904.mp3",
+   "lang": "ko",
+   "text": "여섯 시 사십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-e69f99c5",
+   "file": "assets/voice/ko-e69f99c5.mp3",
+   "lang": "ko",
+   "text": "일곱 시!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-d1e44d4a",
+   "file": "assets/voice/ko-d1e44d4a.mp3",
+   "lang": "ko",
+   "text": "일곱 시 십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-61169320",
+   "file": "assets/voice/ko-61169320.mp3",
+   "lang": "ko",
+   "text": "일곱 시 삼십 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-f6c8ed72",
+   "file": "assets/voice/ko-f6c8ed72.mp3",
+   "lang": "ko",
+   "text": "일곱 시 사십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-bfd5e71f",
+   "file": "assets/voice/ko-bfd5e71f.mp3",
+   "lang": "ko",
+   "text": "여덟 시!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-df75a450",
+   "file": "assets/voice/ko-df75a450.mp3",
+   "lang": "ko",
+   "text": "여덟 시 십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-49092596",
+   "file": "assets/voice/ko-49092596.mp3",
+   "lang": "ko",
+   "text": "여덟 시 삼십 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-64b640d4",
+   "file": "assets/voice/ko-64b640d4.mp3",
+   "lang": "ko",
+   "text": "여덟 시 사십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-1d692965",
+   "file": "assets/voice/ko-1d692965.mp3",
+   "lang": "ko",
+   "text": "아홉 시!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-51fb3c2a",
+   "file": "assets/voice/ko-51fb3c2a.mp3",
+   "lang": "ko",
+   "text": "아홉 시 십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-1ebe9080",
+   "file": "assets/voice/ko-1ebe9080.mp3",
+   "lang": "ko",
+   "text": "아홉 시 삼십 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-f06970d2",
+   "file": "assets/voice/ko-f06970d2.mp3",
+   "lang": "ko",
+   "text": "아홉 시 사십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-82cbb9fe",
+   "file": "assets/voice/ko-82cbb9fe.mp3",
+   "lang": "ko",
+   "text": "열 시!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-b1e8bec7",
+   "file": "assets/voice/ko-b1e8bec7.mp3",
+   "lang": "ko",
+   "text": "열 시 십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-782a1891",
+   "file": "assets/voice/ko-782a1891.mp3",
+   "lang": "ko",
+   "text": "열 시 삼십 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-afedded1",
+   "file": "assets/voice/ko-afedded1.mp3",
+   "lang": "ko",
+   "text": "열 시 사십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-a498dea4",
+   "file": "assets/voice/ko-a498dea4.mp3",
+   "lang": "ko",
+   "text": "열한 시!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-4d6b7661",
+   "file": "assets/voice/ko-4d6b7661.mp3",
+   "lang": "ko",
+   "text": "열한 시 십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-fda3cdab",
+   "file": "assets/voice/ko-fda3cdab.mp3",
+   "lang": "ko",
+   "text": "열한 시 삼십 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-d364ab57",
+   "file": "assets/voice/ko-d364ab57.mp3",
+   "lang": "ko",
+   "text": "열한 시 사십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-bd879aa8",
+   "file": "assets/voice/ko-bd879aa8.mp3",
+   "lang": "ko",
+   "text": "열두 시!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-03dbbc95",
+   "file": "assets/voice/ko-03dbbc95.mp3",
+   "lang": "ko",
+   "text": "열두 시 십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-975cb1df",
+   "file": "assets/voice/ko-975cb1df.mp3",
+   "lang": "ko",
+   "text": "열두 시 삼십 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-7ac4c9db",
+   "file": "assets/voice/ko-7ac4c9db.mp3",
+   "lang": "ko",
+   "text": "열두 시 사십오 분!",
+   "group": "시간",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-3b2ac0c5",
+   "file": "assets/voice/ko-3b2ac0c5.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 일을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-b02697ab",
+   "file": "assets/voice/ko-b02697ab.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 일을, 긴바늘은 숫자 십이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-4546d44a",
+   "file": "assets/voice/ko-4546d44a.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 일을, 긴바늘은 숫자 삼을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-3a82f586",
+   "file": "assets/voice/ko-3a82f586.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 일과 이 사이를, 긴바늘은 숫자 육을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-d68aa59d",
+   "file": "assets/voice/ko-d68aa59d.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 일과 이 사이를, 긴바늘은 숫자 구를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-01c89845",
+   "file": "assets/voice/ko-01c89845.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-f561d12b",
+   "file": "assets/voice/ko-f561d12b.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 이를, 긴바늘은 숫자 십이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-3b81b4ca",
+   "file": "assets/voice/ko-3b81b4ca.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 이를, 긴바늘은 숫자 삼을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-9e6f2d62",
+   "file": "assets/voice/ko-9e6f2d62.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 이와 삼 사이를, 긴바늘은 숫자 육을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-6ec4d6a1",
+   "file": "assets/voice/ko-6ec4d6a1.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 이와 삼 사이를, 긴바늘은 숫자 구를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-f3f5f285",
+   "file": "assets/voice/ko-f3f5f285.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 삼을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-bc2ce1eb",
+   "file": "assets/voice/ko-bc2ce1eb.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 삼을, 긴바늘은 숫자 십이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-4eaa950a",
+   "file": "assets/voice/ko-4eaa950a.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 삼을, 긴바늘은 숫자 삼을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-612c4bee",
+   "file": "assets/voice/ko-612c4bee.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 삼과 사 사이를, 긴바늘은 숫자 육을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-12677f65",
+   "file": "assets/voice/ko-12677f65.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 삼과 사 사이를, 긴바늘은 숫자 구를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-28ea6fdd",
+   "file": "assets/voice/ko-28ea6fdd.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 사를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-7ca65583",
+   "file": "assets/voice/ko-7ca65583.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 사를, 긴바늘은 숫자 십이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-bcbfc6a2",
+   "file": "assets/voice/ko-bcbfc6a2.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 사를, 긴바늘은 숫자 삼을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-a6026712",
+   "file": "assets/voice/ko-a6026712.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 사와 오 사이를, 긴바늘은 숫자 육을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-f4583bf1",
+   "file": "assets/voice/ko-f4583bf1.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 사와 오 사이를, 긴바늘은 숫자 구를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-eb9d5eb5",
+   "file": "assets/voice/ko-eb9d5eb5.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 오를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-e14fa83b",
+   "file": "assets/voice/ko-e14fa83b.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 오를, 긴바늘은 숫자 십이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-1594c9da",
+   "file": "assets/voice/ko-1594c9da.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 오를, 긴바늘은 숫자 삼을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-ebe7603b",
+   "file": "assets/voice/ko-ebe7603b.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 오와 육 사이를, 긴바늘은 숫자 육을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-5dfcdc6c",
+   "file": "assets/voice/ko-5dfcdc6c.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 오와 육 사이를, 긴바늘은 숫자 구를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-c3767206",
+   "file": "assets/voice/ko-c3767206.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 육을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-1354cc4e",
+   "file": "assets/voice/ko-1354cc4e.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 육을, 긴바늘은 숫자 십이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-db490c71",
+   "file": "assets/voice/ko-db490c71.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 육을, 긴바늘은 숫자 삼을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-9540afa9",
+   "file": "assets/voice/ko-9540afa9.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 육과 칠 사이를, 긴바늘은 숫자 육을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-5b195c5a",
+   "file": "assets/voice/ko-5b195c5a.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 육과 칠 사이를, 긴바늘은 숫자 구를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-3e2eca41",
+   "file": "assets/voice/ko-3e2eca41.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 칠을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-00a4024f",
+   "file": "assets/voice/ko-00a4024f.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 칠을, 긴바늘은 숫자 십이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-8f56f71e",
+   "file": "assets/voice/ko-8f56f71e.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 칠을, 긴바늘은 숫자 삼을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-02670c92",
+   "file": "assets/voice/ko-02670c92.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 칠과 팔 사이를, 긴바늘은 숫자 육을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-e719b371",
+   "file": "assets/voice/ko-e719b371.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 칠과 팔 사이를, 긴바늘은 숫자 구를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-1e68524d",
+   "file": "assets/voice/ko-1e68524d.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 팔을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-00f46b13",
+   "file": "assets/voice/ko-00f46b13.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 팔을, 긴바늘은 숫자 십이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-057da3b2",
+   "file": "assets/voice/ko-057da3b2.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 팔을, 긴바늘은 숫자 삼을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-447f0ea6",
+   "file": "assets/voice/ko-447f0ea6.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 팔과 구 사이를, 긴바늘은 숫자 육을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-cb592ffd",
+   "file": "assets/voice/ko-cb592ffd.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 팔과 구 사이를, 긴바늘은 숫자 구를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-18fa761d",
+   "file": "assets/voice/ko-18fa761d.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 구를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-8408a343",
+   "file": "assets/voice/ko-8408a343.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 구를, 긴바늘은 숫자 십이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-7eb069e2",
+   "file": "assets/voice/ko-7eb069e2.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 구를, 긴바늘은 숫자 삼을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-18aa11af",
+   "file": "assets/voice/ko-18aa11af.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 구와 십 사이를, 긴바늘은 숫자 육을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-36f4f898",
+   "file": "assets/voice/ko-36f4f898.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 구와 십 사이를, 긴바늘은 숫자 구를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-6287372a",
+   "file": "assets/voice/ko-6287372a.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 십을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-c339a88a",
+   "file": "assets/voice/ko-c339a88a.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 십을, 긴바늘은 숫자 십이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-9ac7e84d",
+   "file": "assets/voice/ko-9ac7e84d.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 십을, 긴바늘은 숫자 삼을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-484ffcf0",
+   "file": "assets/voice/ko-484ffcf0.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 십과 십일 사이를, 긴바늘은 숫자 육을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-5c99c8d7",
+   "file": "assets/voice/ko-5c99c8d7.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 십과 십일 사이를, 긴바늘은 숫자 구를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-157af362",
+   "file": "assets/voice/ko-157af362.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 십일을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-dcb5aa22",
+   "file": "assets/voice/ko-dcb5aa22.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 십일을, 긴바늘은 숫자 십이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-6667eb25",
+   "file": "assets/voice/ko-6667eb25.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 십일을, 긴바늘은 숫자 삼을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-4f84e27e",
+   "file": "assets/voice/ko-4f84e27e.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 십일과 십이 사이를, 긴바늘은 숫자 육을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-cd8e2f15",
+   "file": "assets/voice/ko-cd8e2f15.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 십일과 십이 사이를, 긴바늘은 숫자 구를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-97acff42",
+   "file": "assets/voice/ko-97acff42.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 십이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-de6c5082",
+   "file": "assets/voice/ko-de6c5082.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 십이를, 긴바늘은 숫자 십이를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-a47a4045",
+   "file": "assets/voice/ko-a47a4045.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 숫자 십이를, 긴바늘은 숫자 삼을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-4ce39a87",
+   "file": "assets/voice/ko-4ce39a87.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 십이와 일 사이를, 긴바늘은 숫자 육을 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-06af4a70",
+   "file": "assets/voice/ko-06af4a70.mp3",
+   "lang": "ko",
+   "text": "짧은바늘은 십이와 일 사이를, 긴바늘은 숫자 구를 가리켜요",
+   "group": "도움말",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-5c87d541",
+   "file": "assets/voice/ko-5c87d541.mp3",
+   "lang": "ko",
+   "text": "꼬끼오! 아침이다!",
+   "group": "친구 (꼬꼬 닭)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-c517758d",
+   "file": "assets/voice/ko-c517758d.mp3",
+   "lang": "ko",
+   "text": "잘 잤다~ 기지개 쭉!",
+   "group": "친구 (깡총 토끼)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-d05a4625",
+   "file": "assets/voice/ko-d05a4625.mp3",
+   "lang": "ko",
+   "text": "냠냠, 꿀빵 최고!",
+   "group": "친구 (곰돌이)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-867d9523",
+   "file": "assets/voice/ko-867d9523.mp3",
+   "lang": "ko",
+   "text": "다녀오겠습니다!",
+   "group": "친구 (삐약 병아리)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-46ae7fdb",
+   "file": "assets/voice/ko-46ae7fdb.mp3",
+   "lang": "ko",
+   "text": "높이높이 쌓자!",
+   "group": "친구 (코끼리)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-990192b2",
+   "file": "assets/voice/ko-990192b2.mp3",
+   "lang": "ko",
+   "text": "천천히 같이 가요~",
+   "group": "친구 (느림보 거북)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-3cc90278",
+   "file": "assets/voice/ko-3cc90278.mp3",
+   "lang": "ko",
+   "text": "밥 한 그릇 더!",
+   "group": "친구 (꿀꿀 돼지)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-3cdf012f",
+   "file": "assets/voice/ko-3cdf012f.mp3",
+   "lang": "ko",
+   "text": "쿨쿨… 음냐음냐",
+   "group": "친구 (코알라)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-62201348",
+   "file": "assets/voice/ko-62201348.mp3",
+   "lang": "ko",
+   "text": "무지개를 그렸어!",
+   "group": "친구 (여우)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-745ad501",
+   "file": "assets/voice/ko-745ad501.mp3",
+   "lang": "ko",
+   "text": "도토리 간식 시간!",
+   "group": "친구 (다람쥐)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-18ed9dec",
+   "file": "assets/voice/ko-18ed9dec.mp3",
+   "lang": "ko",
+   "text": "미끄럼틀 슝~",
+   "group": "친구 (멍멍 강아지)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-6f7650dd",
+   "file": "assets/voice/ko-6f7650dd.mp3",
+   "lang": "ko",
+   "text": "다녀왔습니다!",
+   "group": "친구 (야옹 고양이)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-bdbbac04",
+   "file": "assets/voice/ko-bdbbac04.mp3",
+   "lang": "ko",
+   "text": "대나무 국수 맛있다!",
+   "group": "친구 (판다)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-d397805c",
+   "file": "assets/voice/ko-d397805c.mp3",
+   "lang": "ko",
+   "text": "보글보글 거품 놀이!",
+   "group": "친구 (꽥꽥 오리)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-6a844a5b",
+   "file": "assets/voice/ko-6a844a5b.mp3",
+   "lang": "ko",
+   "text": "옛날 옛날에…",
+   "group": "친구 (복슬 양)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-495690e0",
+   "file": "assets/voice/ko-495690e0.mp3",
+   "lang": "ko",
+   "text": "부엉부엉, 잘 자요!",
+   "group": "친구 (부엉이)",
+   "style": "friend"
+  },
+  {
+   "id": "ko-84c1572e",
+   "file": "assets/voice/ko-84c1572e.mp3",
+   "lang": "ko",
+   "text": "하아~암, 아직 졸려요~",
+   "group": "하품",
+   "style": "sleepy"
+  },
+  {
+   "id": "ko-038fe6c1",
+   "file": "assets/voice/ko-038fe6c1.mp3",
+   "lang": "ko",
+   "text": "짧은바늘이 아직 졸려요~",
+   "group": "하품",
+   "style": "sleepy"
+  },
+  {
+   "id": "ko-a53e296a",
+   "file": "assets/voice/ko-a53e296a.mp3",
+   "lang": "ko",
+   "text": "긴바늘이 아직 졸려요~",
+   "group": "하품",
+   "style": "sleepy"
+  },
+  {
+   "id": "ko-0108beeb",
+   "file": "assets/voice/ko-0108beeb.mp3",
+   "lang": "ko",
+   "text": "하루를 다 채웠어요! 마을 친구들이 모두 모였어요!",
+   "group": "끝",
+   "style": "cheer"
+  }
+ ]
+}

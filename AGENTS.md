@@ -8,3 +8,4 @@
 - 그림·캐릭터는 실제 만화·게임·드라마 캐릭터를 닮지 않게, 글자·로고 없이, 적십자 표장 금지
 - 층간소음: 점프·제자리 뛰기처럼 쿵쿵 울리는 동작을 게임 조작으로 쓰지 않는다
 - 기기 저장(localStorage) 이름은 `tiktak.` 으로 시작한다 (포털 앱에서 다른 게임과 안 겹치게)
+- **목소리 작업**(TTS AI로 mp3 만들기)은 포털 저장소 yagungom/appagames 의 `docs/VOICE.md` 를 따른다: `assets/voice/` 의 mp3·index.json 과 대사표(`docs/voice-lines.json`, `docs/VOICE-LINES.md`)만 넣고 코드는 고치지 않는다. API 키는 커밋하지 않는다

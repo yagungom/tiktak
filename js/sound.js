@@ -1,6 +1,7 @@
 // 틱탁! 시계탑 소리 — 기본 소리 엔진(직접 합성, 음원 파일 없음)에 종소리·새소리·째깍 소리를 더함
-//  문제는 브라우저에 들어 있는 한국어 읽기 기능(음성 합성)으로 소리 내어 읽어 줘요. 인터넷으로 보내지 않아요.
+//  문제는 미리 녹음한 AI 목소리(assets/voice/)로 읽어 주고, 녹음이 없는 문장은 브라우저에 들어 있는 한국어 읽기 기능(음성 합성)으로 읽어요.
 import { Sound } from './audio.js';
+import { voice } from './voice.js';
 
 const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -9,6 +10,8 @@ export class GameSound extends Sound {
     super();
     this.voiceOn = true;
     this.voice = null;
+    this._sayToken = 0;
+    voice.load();
     this._pickVoice();
     try { speechSynthesis?.addEventListener?.('voiceschanged', () => this._pickVoice()); } catch { /* 없음 */ }
   }
@@ -69,15 +72,44 @@ export class GameSound extends Sound {
     } catch { this.voice = null; }
   }
   get canSpeak() { return typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined'; }
+  // 소리 내어 읽기: 문장마다 녹음한 AI 목소리(assets/voice/)가 있으면 그걸, 없으면 기기 음성으로
+  //  text 는 문장 하나 또는 여러 개(차례로 읽음). 앞에 읽던 건 끊음
   say(text, { rate = 0.92, pitch = 1.15 } = {}) {
-    if (!this.voiceOn || !this.sfxOn || !this.canSpeak) return;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR'; u.rate = rate; u.pitch = pitch; u.volume = 1;
-      if (this.voice) u.voice = this.voice;
-      speechSynthesis.speak(u);
-    } catch { /* 읽기 기능이 없으면 글자만 */ }
+    if (!this.voiceOn || !this.sfxOn) return;
+    const list = [].concat(text).filter(Boolean);
+    this.hush();
+    const token = ++this._sayToken;
+    this.speaking = true;
+    (async () => {
+      for (const t of list) {
+        if (token !== this._sayToken) return;
+        const ok = await voice.play('ko', t, { rate: rate / 0.92 });
+        if (token !== this._sayToken) return;
+        if (ok === false) await this._tts(t, rate, pitch);
+      }
+    })().finally(() => { if (token === this._sayToken) this.speaking = false; });
   }
-  hush() { try { if (this.canSpeak) speechSynthesis.cancel(); } catch { /* noop */ } }
+  // 녹음이 있을 때만 읽기 (하품 소리처럼 기기 음성으로는 어색한 말)
+  sayRecorded(text) {
+    if (!this.voiceOn || !this.sfxOn || this.speaking || !voice.has('ko', text)) return; // 문제를 읽는 중이면 끊지 않음
+    this.say(text);
+  }
+  _tts(text, rate, pitch) {
+    return new Promise((resolve) => {
+      if (!this.canSpeak) { resolve(); return; }
+      let done = false;
+      const finish = () => { if (!done) { done = true; clearTimeout(timer); resolve(); } };
+      const timer = setTimeout(finish, 2500 + text.length * 180);
+      try {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ko-KR'; u.rate = rate; u.pitch = pitch; u.volume = 1;
+        if (this.voice) u.voice = this.voice;
+        u.onend = u.onerror = finish;
+        speechSynthesis.speak(u);
+      } catch { finish(); } // 읽기 기능이 없으면 글자만
+    });
+  }
+  hush() { this._sayToken = (this._sayToken || 0) + 1; this.speaking = false; voice.stop(); try { if (this.canSpeak) speechSynthesis.cancel(); } catch { /* noop */ } }
+  get recorded() { return voice.count; }
+  get credit() { return voice.credit; }
 }

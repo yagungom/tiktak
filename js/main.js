@@ -346,7 +346,7 @@ $('#btn-settings').addEventListener('click', () => {
   $('#set-mirror').checked = settings.mirror; $('#set-sfx').checked = settings.sfx;
   $('#set-debug').checked = settings.debug; qSel.value = settings.quality;
   $('#set-voice').checked = settings.voice;
-  $('#voice-note').textContent = sound.canSpeak ? '' : '(이 브라우저는 안 돼요)';
+  $('#voice-note').textContent = sound.recorded ? `(${sound.credit})` : sound.canSpeak ? '' : '(이 브라우저는 안 돼요)';
   $('#set-online').textContent = online.enabled ? '켜짐 ✅' : '꺼짐 (config.js 설정 필요)';
   $('#btn-clear-local').textContent = '지우기'; clearArmed = false;
   show('settings');
