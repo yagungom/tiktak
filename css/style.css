@@ -310,7 +310,7 @@ h2 { margin: 0 0 calc(1 * var(--v)); font-size: 1.6em; font-weight: 900; }
 body.fill .book-grid { grid-template-columns: repeat(4, 1fr); }
 @container (max-aspect-ratio: 1/1) { .book-grid { grid-template-columns: repeat(4, 1fr); } }
 #book-back { display: flex; margin: 0 auto; }
-.book-emoji.pic { display: block; height: 2.6em; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; font-size: 1em; }
+.book-emoji.pic { display: block; height: 3.4em; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; font-size: 1em; }
 .book-emoji { display: block; }
 .res-pic { display: inline-block; margin: 0 0.12em; }
 .res-pic.pic { height: 1.3em; width: auto; vertical-align: bottom; }
