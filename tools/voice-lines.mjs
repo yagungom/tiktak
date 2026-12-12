@@ -26,7 +26,7 @@ lines.push({ group: '끝', lang: 'ko', text: '하루를 다 채웠어요! 마을
 const seen = new Map();
 for (const l of lines) {
   const id = voiceId(l.lang, l.text);
-  if (!seen.has(id)) seen.set(id, { id, file: `assets/voice/${id}.mp3`, lang: l.lang.slice(0, 2), text: l.text.replace(/\s+/g, ' ').trim(), group: l.group, style: l.style });
+  if (!seen.has(id)) seen.set(id, { id, file: `assets/voice/${l.lang.startsWith('ko') ? 'woman/' : ''}${id}.mp3`, lang: l.lang.slice(0, 2), text: l.text.replace(/\s+/g, ' ').trim(), group: l.group, style: l.style });
 }
 const list = [...seen.values()];
 const chars = list.reduce((n, l) => n + l.text.length, 0);
