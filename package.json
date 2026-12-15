@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "빌드 없는 정적 사이트. middleware.js(Vercel 라우팅 미들웨어)가 ES 모듈이라 type: module 만 적어 둠"
+}
