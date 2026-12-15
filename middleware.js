@@ -4,7 +4,7 @@
 // 환경 변수: GATE_KEY (appagames 프로젝트와 같은 값). 비어 있으면 모두 막음
 export const config = { runtime: 'nodejs' };
 
-const PORTAL = 'https://appagames.vercel.app/?locked=tiktak';
+const PORTAL = 'https://movejam.app/?locked=tiktak';
 
 export default function middleware(request) {
   const key = process.env.GATE_KEY;
