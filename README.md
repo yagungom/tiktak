@@ -77,3 +77,9 @@ VS Code의 Codex에게 **"docs/CODEX.md 대로 해 줘"** 만 붙여넣으면 �
 - 비영리·무료라 게임물 등급분류 면제 대상. 광고·유료화하면 등급분류가 필요해요
 - 동물 친구는 기기의 이모지 글꼴로 그려요 (실제 만화·게임 캐릭터 없음)
 - MediaPipe(Apache-2.0) 라이선스 전문: `vendor/mediapipe/LICENSE.txt`, `models/LICENSE.txt`
+
+## 유료 게임 (아빠표 게임 앱 전용)
+
+이 게임은 「아빠표 게임」 유료판 게임이에요. `middleware.js` 가 포털(appagames)이 붙여 주는 비밀 머리글 `x-appagames-gate` 를 확인하고,
+없으면 포털(`/?locked=<id>`)로 보내요. 그래서 이 사이트 주소로 바로 들어오면 게임이 안 열려요.
+Vercel 환경 변수 `GATE_KEY` 를 appagames 프로젝트와 같은 값으로 넣어야 해요 (비어 있으면 모두 막힘). 자세한 건 appagames 저장소 `docs/PLAY-STORE.md`.
