@@ -54,6 +54,9 @@ VS Code의 Codex에게 **"docs/CODEX.md 대로 해 줘"** 만 붙여넣으면 �
 | `js/vision.js` · `vision-core.js` · `vision-worker.js` | 카메라 + 사람 인식 (와르르 캐치 방식, 무거운 일은 워커에서) |
 | `js/sound.js` · `audio.js` | 종소리·새소리·째깍 소리 (직접 합성) + 문제 읽어 주기 (브라우저 음성 기능) |
 | `js/main.js` | 화면 흐름, 도감 |
+| `css/kit.css` | 무브잼 공통 화면 틀 (첫 화면·흰 팝업·랭킹·설정). 여러 게임이 같은 파일을 쓰니 고칠 땐 모든 저장소에 똑같이 |
+| `css/style.css` | 이 게임만의 색과 제목 움직임 |
+| `fonts/` | Pretendard 700·800·900 (OFL, 자체 호스팅) |
 | `supabase/schema.sql` | 온라인 랭킹 |
 
 ## 판정 방식 (카메라)
