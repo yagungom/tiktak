@@ -12,7 +12,7 @@ import { ART, loadArt, drawFrame } from './art.js';
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const rnd = (a, b) => a + Math.random() * (b - a);
 const INK = '#2b2140';
-const FONT = 'system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+const FONT = 'Pretendard, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
 const EMOJI = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
 const font = (px, w = 900) => `${w} ${px}px ${FONT}`;
 const efont = (px) => `${px}px ${EMOJI}`;
@@ -70,9 +70,13 @@ export class Engine {
     const s = PERSON_VIEW.scale, w = this.W * s, h = this.H * s;
     return { ox: (this.W - w) / 2, oy: this.H - h, w, h };
   }
-  // 시계탑 시계 자리: 카메라·시작 화면 = 오른쪽 위 (가운데 선 사람 얼굴을 가리지 않게) · 폰 = 화면 가운데 크게
+  // 시계탑 시계 자리: 카메라 = 오른쪽 위 (가운데 선 사람 얼굴을 가리지 않게) · 폰 = 화면 가운데 크게
   get clock() {
     const W = this.W, H = this.H;
+    if (this.state === 'demo') { // 첫 화면: 넓으면 제목 왼쪽, 좁으면 제목 위
+      if (W > H) { const r = Math.min(W * 0.1, H * 0.2); return { x: W * 0.13, y: H * 0.46, r }; }
+      const r = Math.min(W * 0.24, H * 0.13); return { x: W / 2, y: H * 0.23, r };
+    }
     if (!this.touchPlay) return { x: W - 200, y: 182, r: 112 };
     if (W >= H) { const r = Math.min(H * 0.33, W * 0.26); return { x: W / 2, y: H * 0.5 + 6, r }; }
     const r = Math.min(W * 0.4, H * 0.24); return { x: W / 2, y: H * 0.53, r };
@@ -87,6 +91,7 @@ export class Engine {
   startDemo() {
     this.state = 'demo'; this.paused = false; this.hold = false; this.balloons = []; this.fx = [];
     this.friends = []; this.day = []; this.demoT = 0; this.bubble = null;
+    this.demoFriends = SCENES.slice().sort(() => Math.random() - 0.5).slice(0, 3);
   }
 
   enterLobby() {
@@ -248,10 +253,8 @@ export class Engine {
     this.demoT += dt;
     this.minDeg = norm(this.minDeg + dt * 90);
     this.hourDeg = norm(this.hourDeg + dt * 7.5);
-    const hr = Math.floor(this.hourDeg / 30) || 12;
     const sky = this.demoT % 32 < 8 ? 'dawn' : this.demoT % 32 < 18 ? 'day' : this.demoT % 32 < 24 ? 'eve' : 'night';
     if (sky !== this.sky) { this.sky = sky; this.bgCache = null; }
-    this.shownNum = hr;
   }
 
   // 사람 팔(카메라) → 시계탑 바늘
@@ -404,7 +407,7 @@ export class Engine {
       const v = this.view;
       c.drawImage(this.input.person, v.ox, v.oy, v.w, v.h);
     }
-    this._drawFriends();
+    if (this.state === 'demo') this._drawDemoFriends(); else this._drawFriends();
     if (this.camera) this._drawCamPlayers();
     this._drawClock();
     if (this.q && ['ask', 'play', 'correct'].includes(this.state)) this._drawQuestion();
@@ -653,7 +656,7 @@ export class Engine {
       c.font = font(24, 800); c.fillStyle = '#5a4d72'; c.textAlign = 'left'; c.fillText(q.scene.text, x + 104, y + 58);
       c.textAlign = 'center';
       c.font = font(q.m ? 50 : 64); c.fillStyle = '#e8505a'; c.fillText(shortTime(q.h, q.m), x + w / 2, y + 126);
-      c.font = font(22, 800); c.fillStyle = '#7a6b8f'; c.fillText(`🔢 ${digital(q.h, q.m)}`, x + w / 2, y + 172);
+      c.font = font(22, 800); c.fillStyle = '#7a6b8f'; c.fillText(`${digital(q.h, q.m)}`, x + w / 2, y + 172);
     }
     c.restore();
     // 진행: 하루 중 몇 번째
@@ -663,6 +666,17 @@ export class Engine {
       c.fillStyle = i < this.qi || (i === this.qi && this.state === 'correct') ? '#ffd93d' : i === this.qi ? '#fff' : 'rgba(255,255,255,0.45)';
       c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(dx, dotY, 10, 0, 7); c.fill(); c.stroke();
     }
+  }
+
+  // 첫 화면: 광장 친구들이 똑딱 박자에 맞춰 까딱까딱
+  _drawDemoFriends() {
+    const c = this.c, W = this.W, H = this.H, wide = W > H;
+    const h = wide ? Math.min(H * 0.28, W * 0.135) : Math.min(H * 0.13, W * 0.25);
+    const spots = wide ? [[0.79, 0.93, 0.95], [0.92, 0.95, 1], [0.865, 0.6, 1.05]] : [[0.14, 0.42, 1], [0.86, 0.42, 1], [0.5, 0.97, 0.9]];
+    this.demoFriends.forEach((s, i) => {
+      const [x, y, k] = spots[i], beat = Math.sin(this.t * Math.PI + i * Math.PI);
+      c.save(); c.translate(W * x, H * y); c.rotate(beat * 0.09); this._friend(s, 0, -Math.abs(Math.cos(this.t * Math.PI + i)) * h * 0.05, h * k); c.restore();
+    });
   }
 
   // ── 광장에 모인 동물 친구들 ──
@@ -719,12 +733,12 @@ export class Engine {
 
   _pill(x, y, text, bg, fg, size = 24) {
     const c = this.c;
-    c.save(); c.font = font(size);
-    const w = c.measureText(text).width + size * 1.1, h = size * 1.7;
+    c.save(); c.font = font(size); c.textAlign = 'center'; c.textBaseline = 'middle';
+    const w = c.measureText(text).width + size * 1.1, h = size * 1.6;
     x = clamp(x, w / 2 + 6, this.W - w / 2 - 6);
-    c.fillStyle = bg; c.strokeStyle = INK; c.lineWidth = 3;
-    c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, h / 2); c.fill(); c.stroke();
-    c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, x, y + 1);
+    c.fillStyle = 'rgba(30,44,96,0.3)'; c.beginPath(); c.roundRect(x - w / 2, y - h / 2 + 4, w, h, h / 2); c.fill();
+    c.fillStyle = bg; c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, h / 2); c.fill();
+    c.fillStyle = fg; c.fillText(text, x, y + 1);
     c.restore();
   }
 
@@ -772,26 +786,26 @@ export class Engine {
       c.save(); c.globalAlpha = k; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.font = font(Math.min(76, W / 11)); c.lineWidth = 12; c.strokeStyle = INK;
       const y = this.camera ? H * 0.5 : this.clock.y - this.clock.r - 70;
-      c.strokeText('🌙 하루 끝! 다 모였어요', W / 2, Math.max(70, y)); c.fillStyle = '#ffd93d'; c.fillText('🌙 하루 끝! 다 모였어요', W / 2, Math.max(70, y));
+      c.strokeText('하루 끝! 다 모였어요', W / 2, Math.max(70, y)); c.fillStyle = '#ffd93d'; c.fillText('하루 끝! 다 모였어요', W / 2, Math.max(70, y));
       c.restore();
     }
     if (this.state === 'lobby') this._lobbyText();
     if (this.hold) {
       c.save(); c.fillStyle = 'rgba(20,12,50,0.55)'; c.fillRect(0, 0, W, H);
-      this._pill(W / 2, H / 2, '🙋 화면 안에 서 주세요', '#fffaf2', INK, 40); c.restore();
+      this._pill(W / 2, H / 2, '화면 안에 서 주세요', '#fff', INK, 40); c.restore();
     }
     if (this.camera && this.input?.close?.on && ['lobby', 'play', 'ask', 'countdown'].includes(this.state)) {
       const cl = this.input.close, v = this.view;
-      this._pill(clamp(v.ox + cl.x / this.W * v.w, 200, W - 200), clamp(v.oy + cl.y / this.H * v.h, 300, H - 160), '🙅 한 걸음 뒤로!', '#ffd93d', INK, 30);
+      this._pill(clamp(v.ox + cl.x / this.W * v.w, 200, W - 200), clamp(v.oy + cl.y / this.H * v.h, 300, H - 160), '한 걸음 뒤로!', '#ffd93d', INK, 30);
     }
     if (this.paused) { c.save(); c.fillStyle = 'rgba(20,12,50,0.3)'; c.fillRect(0, 0, W, H); c.restore(); }
   }
 
   _card(x, y, w, h) {
     const c = this.c;
-    c.save(); c.strokeStyle = INK; c.lineWidth = 5;
-    c.beginPath(); c.roundRect(x, y + 6, w, h, 28); c.fillStyle = INK; c.fill();
-    c.beginPath(); c.roundRect(x, y, w, h, 28); c.fillStyle = '#fffaf2'; c.fill(); c.stroke(); c.restore();
+    c.save();
+    c.beginPath(); c.roundRect(x, y + 7, w, h, 28); c.fillStyle = '#bccbe8'; c.fill();
+    c.beginPath(); c.roundRect(x, y, w, h, 28); c.fillStyle = '#fff'; c.fill(); c.restore();
   }
 
   _lobbyText() {
@@ -801,9 +815,9 @@ export class Engine {
       const msg = n >= 2 ? '둘이 같이! 큰 사람 = 긴바늘 · 작은 사람 = 짧은바늘 · 풍선을 톡!'
         : n === 1 ? '혼자서 짧은바늘! 풍선을 손으로 톡! (둘이 서면 긴바늘도)'
           : '2~3걸음 뒤에 서 주세요 (1~2명)';
-      this._pill(W / 2, H - 46, msg, '#fffaf2', INK, n ? 24 : 28);
+      this._pill(W / 2, H - 46, msg, '#fff', INK, n ? 24 : 28);
     } else {
-      this._pill(W / 2, H - 46, '바늘을 손가락으로 돌려요', '#fffaf2', INK, 28);
+      this._pill(W / 2, H - 46, '바늘을 손가락으로 돌려요', '#fff', INK, 28);
     }
   }
 
