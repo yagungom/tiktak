@@ -24,9 +24,11 @@ const fakeCam = params.has('fakecam') ? clamp(Number(params.get('fakecam')) || 1
 const SKEY = 'tiktak.settings.v1';
 const DEFAULTS = {
   play: 'camera', mode: 'normal', team: '',
-  facing: 'environment', cameraId: '', mirror: true, sfx: true, voice: true, voiceKind: 'woman', quality: 'high', debug: false,
+  facing: 'user', cameraId: '', mirror: true, sfx: true, voice: true, voiceKind: 'woman', quality: 'high', debug: false,
 };
 const settings = { ...DEFAULTS, ...store.get(SKEY, {}) };
+// 앞쪽 카메라 먼저: 예전엔 뒤쪽이 기본이라 고르지 않은 기기에도 뒤쪽이 저장돼 있어서, 한 번만 앞쪽으로 되돌림 (그 뒤에 고른 것은 그대로 기억)
+if (!settings.frontFirst) { settings.facing = 'user'; settings.cameraId = ''; settings.frontFirst = true; }
 if (!MODES[settings.mode]) settings.mode = 'normal';
 if (!QUALITY[settings.quality]) settings.quality = 'high';
 if (settings.play !== 'touch') settings.play = 'camera';
