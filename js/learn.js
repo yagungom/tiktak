@@ -4,7 +4,7 @@ import { Coach, at } from './coach.js';
 import { SCENES, sayTime } from './clock.js';
 import { HAND_COLORS } from './config.js';
 
-export const KEY = 'tt.learned';
+export const KEY = 'tk.learned';
 const SAY_AT = 2.8, SAY_AGAIN = 7; // 시간을 말해 주는 때 (초). 따라 하기 말이 끝난 다음
 const LEN = { hour: 0.5, minute: 0.72 }; // 손가락이 짚을 바늘 자리 (시계 반지름 기준)
 
@@ -46,11 +46,11 @@ export function startLearn(G, opts) {
   };
   const common = { side: 'R', tick, leave, done: () => ok, help: () => { ok = true; } };
   const steps = touch ? [
-    { ...common, id: 'turn', say: both ? '짧은바늘을 숫자 3으로 돌려요!' : '바늘을 숫자 3으로 돌려요!', enter: ask(3, 'hour', 0), finger },
-    ...(both ? [{ ...common, id: 'long', say: '긴바늘을 맨 위로 돌려요!', enter: ask(3, 'minute', 240), finger }] : []),
+    { ...common, id: both ? 'turn-short' : 'turn', say: both ? '짧은바늘을 숫자 3으로 돌려요!' : '바늘을 숫자 3으로 돌려요!', enter: ask(3, 'hour', 0), finger },
+    ...(both ? [{ ...common, id: 'long', say: '이제 긴바늘을 맨 위로 돌려요!', enter: ask(3, 'minute', 240), finger }] : []),
     { ...common, id: 'listen', say: '시간을 듣고 바늘을 맞춰요!', enter: ask(6, 'hour', 90, true), finger: () => (G.coach.t > SAY_AT + 2 ? finger() : null) },
   ] : [
-    { ...common, id: duo ? 'arms' : 'arm', say: duo ? '긴바늘은 위로, 짧은바늘은 옆으로!' : '팔을 쭉 뻗어 숫자 3을 가리켜요!', enter: ask(3, 'hour', null), kid: arm(1), loop: 2.6 },
+    { ...common, id: duo ? 'arms' : 'arm', say: duo ? '위로는 긴바늘, 옆으로는 짧은바늘!' : '팔을 쭉 뻗어 숫자 3을 가리켜요!', enter: ask(3, 'hour', null), kid: arm(1), loop: 2.6 },
     { ...common, id: 'listen', say: '시간을 듣고 바늘을 맞춰요!', enter: ask(9, 'hour', null, true), kid: arm(-1), loop: 2.6 },
   ];
   const coach = G.coach = new Coach({ ...opts, key: KEY, input: touch ? 'touch' : 'camera', low: !touch, here: () => touch || G.players.some((p) => G.tracker.visible(p.slot, 1200)), steps });
