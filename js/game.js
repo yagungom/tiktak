@@ -78,12 +78,12 @@ export class Engine {
       const r = Math.min(W * 0.24, H * 0.13); return { x: W / 2, y: H * 0.23, r };
     }
     if (!this.touchPlay) return { x: W - 200, y: 182, r: 112 };
-    if (W >= H) { const r = Math.min(H * 0.33, W * 0.26); return { x: W / 2, y: H * 0.5 + 6, r }; }
+    if (W >= H) { const r = Math.min(H * (this.lesson ? 0.3 : 0.33), W * 0.26); return { x: W / 2, y: H * (this.lesson ? 0.61 : 0.5) + 6, r }; } // 따라 하기는 위에 글자 자리
     const r = Math.min(W * 0.4, H * 0.24); return { x: W / 2, y: H * 0.53, r };
   }
 
   // ───────── 흐름 ─────────
-  pause() { if (this.active) { this.paused = true; this.sound.hush(); } }
+  pause() { if (this.active && !this.lesson) { this.paused = true; this.sound.hush(); } }
   resume() { this.paused = false; this._last = performance.now(); }
   stop() { this.state = 'idle'; this.paused = false; this.hold = false; this.balloons = []; this.sound.hush(); }
 
@@ -101,20 +101,21 @@ export class Engine {
     this.balloons = this.camera ? [this._balloon(this.W / 2, 340, '시작!', 'start', '#ff6b6b')] : [];
   }
 
-  // 경기 시작
-  start() {
-    if (this.camera) {
+  // 경기 시작. 처음이면 따라 하기부터 (js/learn.js). 다 하면 start(true) 로 진짜 경기 시작
+  start(learned = false) {
+    if (this.camera && !learned) {
       let bodies = this.lobbyBodies.length ? this.lobbyBodies : this.tracker.preview(this.input.persons || [], this.view, MAX_PLAYERS);
       if (!bodies.length) { this.emit('need-people'); return false; }
       bodies = bodies.slice(0, MAX_PLAYERS);
       this.tracker.lock(bodies);
       const roles = this._roles(bodies);
       this.players = bodies.map((b, i) => ({ slot: i, role: roles[i], hand: new ArmHand(), stableT: 0, anchor: null }));
-    } else this.players = [];
+    } else if (!this.camera) this.players = [];
     const useMinute = this.camera ? this.players.length >= 2 : this.modeKey !== 'kid';
     this.day = makeDay(this.mode.questions, this.mode, useMinute);
     this.qi = 0; this.times = []; this.friends = []; this.fx = []; this.balloons = []; this.bubble = null;
     this.hourDeg = 300; this.minDeg = useMinute ? 60 : 0;
+    if (!learned && this.wantLearn?.()) { this.paused = false; this.hold = false; this.emit('learn'); return true; }
     this.state = 'countdown'; this.cd = RULES.COUNTDOWN_SEC; this._lastCd = -1;
     this.paused = false; this.hold = false; this.absentMs = 0; this.backMs = 0;
     this.sky = this.day[0].scene.sky; this.bgCache = null;
@@ -211,6 +212,7 @@ export class Engine {
     if (this.state === 'demo') { this._demo(dt); return; }
     if (this.state === 'lobby' || this.state === 'over') return;
     if (!this.active) return;
+    if (this.lesson) { this._followHands(dt); this.coach?.update(dt); return; }
 
     // 카메라: 아무도 안 보이면 잠깐 멈춤
     if (this.camera && (this.state === 'play' || this.state === 'ask')) {
@@ -364,8 +366,8 @@ export class Engine {
       const p = loc(e), a = angAt(p);
       if (a.dist > 1.5) return;
       // 어느 바늘을 잡았나: 각도가 더 가까운 바늘. 비슷하면 가운데 쪽 = 짧은바늘, 바깥 = 긴바늘
-      let which = 'hour';
-      if (this.useMinute) {
+      let which = this.lesson ? this.lessonHand : 'hour'; // 따라 하기에서는 알려 준 바늘만
+      if (this.useMinute && !this.lesson) {
         const dh = angDiff(a.deg, this.hourDeg), dm = angDiff(a.deg, this.minDeg);
         if (Math.abs(dh - dm) < 25) which = a.dist < 0.62 ? 'hour' : 'minute';
         else which = dm < dh ? 'minute' : 'hour';
@@ -382,7 +384,7 @@ export class Engine {
       if (!this.drag || this.drag.id !== e.pointerId) return;
       const d = this.drag; this.drag = null;
       if (d.which === 'minute') this.minDeg = norm(Math.round(this.minDeg / 30) * 30); // 긴바늘은 5분 칸에 딱 맞춤
-      if (this.state === 'play' && !this.paused) {
+      if (this.state === 'play' && !this.paused && !this.lesson) {
         if (this._ok('hour') && this._ok('minute')) this._correct();
         else if (d.moved) this._yawn(this._ok('hour') ? '긴바늘이 아직 졸려요~' : this.useMinute && this._ok('minute') ? '짧은바늘이 아직 졸려요~' : null);
       }
@@ -642,7 +644,7 @@ export class Engine {
     const c = this.c, q = this.q, W = this.W;
     const narrow = W < this.H;
     const w = narrow ? Math.min(W - 40, 520) : 300, h = narrow ? 130 : 196;
-    const x = narrow ? (W - w) / 2 : 20, y = narrow ? 130 : 20;
+    const x = narrow ? (W - w) / 2 : 20, y = (narrow ? 130 : 20) + (this.lesson ? 62 : 0);
     const k = this.state === 'ask' ? clamp(this.askT / 0.3, 0, 1) : 1;
     c.save(); c.globalAlpha = k;
     this._card(x, y, w, h);
@@ -659,6 +661,7 @@ export class Engine {
       c.font = font(22, 800); c.fillStyle = '#7a6b8f'; c.fillText(`${digital(q.h, q.m)}`, x + w / 2, y + 172);
     }
     c.restore();
+    if (this.lesson) return;
     // 진행: 하루 중 몇 번째
     const n = this.day.length, dotY = narrow ? y + h + 26 : y + h + 26, gap = 30;
     for (let i = 0; i < n; i++) {
