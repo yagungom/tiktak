@@ -86,3 +86,11 @@ VS Code의 Codex에게 **"docs/CODEX.md 대로 해 줘"** 만 붙여넣으면 �
 이 게임은 「아빠표 게임」 유료판 게임이에요. `middleware.js` 가 포털(appagames)이 붙여 주는 비밀 머리글 `x-appagames-gate` 를 확인하고,
 없으면 포털(`/?locked=<id>`)로 보내요. 그래서 이 사이트 주소로 바로 들어오면 게임이 안 열려요.
 Vercel 환경 변수 `GATE_KEY` 를 appagames 프로젝트와 같은 값으로 넣어야 해요 (비어 있으면 모두 막힘). 자세한 건 appagames 저장소 `docs/PLAY-STORE.md`.
+
+## 따라 하기
+
+처음 할 때 한 번, 진짜 놀이 전에 두세 동작을 직접 해 본다. 해낼 때까지 기다리고, 24초가 지나면 대신 해 주고 넘어간다. 연습한 것은 점수에 안 들어간다. [건너뛰기]도 있다. 카메라와 폰은 따로 기억한다. '하는 법'의 [따라 하기]를 누르면 다시 볼 수 있다.
+
+- `js/learn.js`: 이 게임에서 따라 할 동작과 말. 조작을 바꾸면 여기도 같이 고친다
+- `js/coach.js`·`css/coach.css`·`js/guide-kid.js`: 모든 무브잼 게임이 같이 쓰는 틀. 여기서 고치지 말고 appagames `tools/coach/` 에서 고친 뒤 `sync.mjs` 로 복사한다
+- `assets/voice/coach/`: 말소리(MeloTTS). 말을 고치면 appagames `tools/coach/voice.py` 로 다시 만든다
