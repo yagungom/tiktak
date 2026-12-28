@@ -8,6 +8,7 @@ import { SCREEN, RULES, MODES, HAND_COLORS, PERSON_VIEW, MAX_PLAYERS } from './c
 import { SCENES, makeDay, hourAngle, minuteAngle, angDiff, angLerp, norm, nearestNumber, sayTime, hintSpeech, shortTime, digital } from './clock.js';
 import { Tracker, ArmHand } from './players.js';
 import { ART, loadArt, drawFrame } from './art.js';
+import { Juice } from './juice.js';
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -42,6 +43,7 @@ export class Engine {
     this.sky = 'day'; this.debug = false; this.t = 0; this.shake = 0; this.flash = 0;
     this.bird = 0; this.bubble = null; this.yawnT = -99;
     this.bgCache = null;
+    this.juice = new Juice({ ink: INK, font }); // 잡기·성공 순간 손맛 (js/juice.js)
     loadArt(() => { this.bgCache = null; });
     this._bindTouch();
     this._last = performance.now();
@@ -149,14 +151,18 @@ export class Engine {
   _correct() {
     const q = this.q;
     this.times.push(this.qT);
-    this.state = 'correct'; this.corT = 0; this.flash = 1; this.shake = 10; this.bird = 0.001;
+    this.state = 'correct'; this.corT = 0; this.flash = 0.45; this.shake = 4; this.bird = 0.001;
     // 바늘을 정답 위치로 딱 맞춰 보여 줌
     this.hourDeg = hourAngle(q.h, q.m); if (q.useMinute || this.touchPlay) this.minDeg = minuteAngle(q.m);
     this.sound.ding(); this.sound.chirp();
     const C = this.clock;
-    this._spark({ x: C.x, y: C.y - C.r }, '#ffd93d', 24);
-    this._spark({ x: C.x, y: C.y }, '#ffffff', 14);
-    this._text(C.x, Math.max(56, C.y - C.r - 34), '댕!', '#e8505a', 64);
+    // 종이 울리듯: 시계에서 고리가 차례로 퍼지고, 시계도 뎅그렁 흔들림 (_drawClock)
+    this.sound.pow(0.7);
+    this.juice.wave(C.x, C.y, { r: C.r, n: 4, grow: 1.3 });
+    this.juice.hit(C.x, C.y - C.r, { c: '#ffd23f', p: 0.95, word: '댕!', wc: '#ff5a5f', dy: 0 });
+    this.juice.chips(C.x, C.y, { n: 14, v: 1.5, c: '#ff9a3c' });
+    this.juice.cheer(40);
+    if (this.touchPlay) this.juice.buzz(30);
     this.friends.push({ scene: q.scene, x: -60, born: this.t });
     this.bubble = { scene: q.scene, born: this.t };
     setTimeout(() => { if (this.state === 'correct') this.sound.say(q.scene.line, { pitch: 1.3 }); }, 700);
@@ -321,10 +327,12 @@ export class Engine {
       const a = (i / 36) * Math.PI * 2, v = rnd(160, 260);
       this.fx.push({ kind: 'spark', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, color: col, age: 0, life: rnd(0.9, 1.3), r: rnd(3, 5), g: 120 });
     }
+    this.juice.hit(x, y, { c: col, p: 0.4, pow: false }); // 터지는 순간 번쩍
     this.sound.firework();
   }
   _text(x, y, text, color, size = 34) { this.fx.push({ kind: 'text', x, y, text, color, size, age: 0, life: 1.4 }); }
   _updateFx(dt) {
+    this.juice.update(dt);
     for (const f of this.fx) {
       f.age += dt;
       if (f.kind === 'spark') { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += f.g * dt; f.vx *= 0.99; }
@@ -351,7 +359,7 @@ export class Engine {
   }
   popBalloon(b) {
     if (b.popped) return;
-    b.popped = 0.001; this.sound.pop(); this._spark(b, b.color, 18);
+    b.popped = 0.001; this.sound.pop(); this.sound.pow(0.5); this.juice.hit(b.x, b.y, { c: b.color, p: 0.7 });
     if (b.action === 'start') { if (!this.start()) b.popped = 0; }
     else this.emit('balloon', b.action);
   }
@@ -403,6 +411,7 @@ export class Engine {
   draw() {
     const c = this.c, W = this.W, H = this.H;
     c.save();
+    this.juice.fit(this.W, this.H); this.juice.push(c);
     if (this.shake > 0) c.translate(rnd(-this.shake, this.shake), rnd(-this.shake, this.shake) * 0.6);
     this._drawBg();
     if (this.camera && this.input?.hasFrame) {
@@ -415,7 +424,7 @@ export class Engine {
     if (this.q && ['ask', 'play', 'correct'].includes(this.state)) this._drawQuestion();
     this._drawBubble();
     this._drawBalloons();
-    this._drawFx();
+    this._drawFx(); this.juice.draw(c);
     this._drawOverlay();
     c.restore();
     if (this.flash > 0) { c.save(); c.globalAlpha = this.flash * 0.45; c.fillStyle = '#fff6c8'; c.fillRect(0, 0, W, H); c.restore(); }
@@ -516,6 +525,7 @@ export class Engine {
     const playing = q && ['ask', 'play'].includes(this.state);
     const hintOn = playing && this.state === 'play' && this.playT >= this.mode.hint;
     c.save();
+    if (this.state === 'correct' && this.corT < 1.4) { c.translate(C.x, C.y); c.rotate(Math.sin(this.corT * 24) * Math.exp(-this.corT * 3.2) * 0.09); c.translate(-C.x, -C.y); }
     // 꼬마 새 집 (시계 위) — 정답이면 새가 튀어나옴
     const bx = C.x, by = C.y - R - 4;
     if (this.bird) {

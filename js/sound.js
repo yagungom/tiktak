@@ -61,6 +61,13 @@ export class GameSound extends Sound {
   tick(hi = false) { this.sfx(() => this.tone(hi ? 1500 : 1100, 0.03, { type: 'square', vol: 0.025 })); }
   // 바늘이 숫자를 지날 때 '딸깍'
   click() { this.sfx(() => this.tone(1800, 0.02, { type: 'sine', vol: 0.05 })); }
+  // 손맛: 낮은 '퍽' 위에 짧은 '착' (p = 세기 0~1). 다른 소리와 겹쳐서 맞는 느낌을 더함
+  pow(p = 0.5) {
+    this.sfx(() => {
+      this.tone(150 + p * 50, 0.1 + p * 0.06, { type: 'sine', vol: 0.2 + p * 0.25, slide: 55 });
+      this._noise(0.05, { type: 'highpass', freq: 3000, vol: 0.1 + p * 0.14 });
+    });
+  }
   pop() { this.sfx(() => { this.tone(660, 0.08, { type: 'triangle', vol: 0.25, slide: 1200 }); this._noise(0.08, { type: 'highpass', freq: 2000, vol: 0.2 }); }); }
   whoosh() { this.sfx(() => this._noise(0.3, { type: 'bandpass', freq: 500, slideTo: 2400, q: 0.8, vol: 0.2 })); }
 
